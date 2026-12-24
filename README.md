@@ -38,16 +38,16 @@ Students can raise support tickets for technical, network, account, and infrastr
 ## 📸 Application Screenshots
 
 ### 🔐 Login Page
-![CampusHelpdesk Login Page](./outputs/login.png)
+![CampusHelpdesk Login Page](./outputs/login.png.png)
 
 ### 🎓 Student Dashboard
-![Student Dashboard](./outputs/student-dashboard.png)
+![Student Dashboard](./outputs/student-dashboard.png.png)
 
 ### 🛠️ Agent Dashboard
-![Agent Dashboard](./outputs/agent-dashboard.png)
+![Agent Dashboard](./outputs/agent-dashboard.png.png)
 
 ### 👑 Admin Dashboard
-![Admin Dashboard](./outputs/admin-dashboard.png)
+![Admin Dashboard](./outputs/admin-dashboard.png.png)
 
 ## 🔄 Ticket Workflow
 
@@ -136,7 +136,26 @@ JWT_SECRET=your_secret_key
 CLIENT_URL=http://localhost:5173
 ```
 
-Start the backend:
+### 👑 Create the Admin Account
+
+After creating the `.env` file, run the following command inside the `server` directory:
+
+```bash
+npm run seed
+```
+
+This executes the admin seed script and creates the initial administrator account.
+
+**Local test login:**
+
+- **Email:** `admin@campushelpdesk.local`
+- **Password:** `ChangeMe123!`
+
+Use these credentials to log in and test the admin dashboard, ticket management, and agent assignment.
+
+**Note:** These are development/testing credentials. Do not use the default password in a production deployment.
+
+### Start the Backend
 
 ```bash
 npm run dev
@@ -144,7 +163,7 @@ npm run dev
 
 ### 3. Frontend Setup
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd client
@@ -191,40 +210,52 @@ The account can now be used to test the agent dashboard, assigned tickets, comme
 
 ## 🤖 AI-Assisted Development – Code0
 
-Code0 was used during the development of CampusHelpdesk to support code understanding, debugging, and code review.
+Code0 was used during the development of CampusHelpdesk to support project understanding, code review, debugging, and frontend-backend integration analysis.
 
 ### Development Activities
 
-1. **Project Architecture Analysis**
-   - Used Code0 to understand the MERN architecture, frontend, backend, MongoDB models, API routes, and authentication flow.
-   - Reviewed the project structure and existing implementation.
+**1. Project Architecture Analysis**
 
-2. **Backend Code Review**
-   - Used Code0 to review ticket routes, database schemas, authentication middleware, and error handling.
-   - Identified schema mismatches involving comments and ticket activity records.
+- **How Code0 helped:** Analyzed the MERN project structure, frontend components, backend routes, MongoDB models, authentication flow, and overall application architecture.
+- **What I verified:** Reviewed the project folders, frontend pages, backend files, and API structure.
+- **Outcome:** Gained a clearer understanding of the application architecture and how its components communicate.
 
-3. **Frontend–Backend Integration Review**
-   - Used Code0 to analyze communication between React components and Express APIs.
-   - Reviewed ticket access permissions, agent assignment, comments, and status updates.
+**2. Backend Code Review**
 
-4. **Debugging and Workflow Verification**
-   - Used Code0 assistance to investigate identified issues.
-   - Tested the relevant student, admin, and agent workflows after implementing fixes.
+- **How Code0 helped:** Reviewed ticket routes, database schemas, authentication middleware, and error handling. Identified mismatches in comment and activity field names.
+- **What I verified:** Checked the Comment and Ticket schemas against the backend route implementation. Tested comment submission and ticket activity through the application.
+- **Outcome:** Corrected the comment author field and activity fields to match the database schema.
 
-For more details, see [CODE0_DEVELOPMENT_LOG.md](./CODE0_DEVELOPMENT_LOG.md).
+**3. Frontend–Backend Integration Review**
 
+- **How Code0 helped:** Analyzed frontend API calls, ticket permissions, agent assignment, comments, and ticket status updates.
+- **What I verified:** Tested student, admin, and agent workflows, including ticket creation, agent assignment, comments, and status updates.
+- **Outcome:** Improved frontend-backend integration and confirmed that the main role-based workflows were functioning.
+
+For detailed documentation, see [CODE0_DEVELOPMENT_LOG.md](./CODE0_DEVELOPMENT_LOG.md).
+
+## ⚠️ Known Limitations
+
+- Agent accounts must currently be created or configured directly in the MongoDB database.
+- There is no password-change or password-reset option, including for the seeded admin account.
+- The API address is currently fixed to `http://localhost:5000`.
+- Automated tests have not been implemented; application workflows were tested manually.
+- Updates appear after reloading the page; real-time notifications are not implemented.
+- The notification bell is currently a placeholder.
+- An expired session does not automatically log the user out.
+- The login page layout still needs further UI refinement.
 
 ## 🧪 Testing Checklist
 
-- 🟢 **Student registration and login**
-- 🟢 **Admin login**
-- 🟢 **Agent login**
-- 🟢 **Create a new ticket**
-- 🟢 **View tickets based on user role**
-- 🟢 **Assign tickets to agents**
-- 🟢 **Update ticket status**
-- 🟢 **Add comments**
-- 🟢 **Close resolved tickets**
+- [x] Student registration and login.
+- [x] Admin login.
+- [x] Agent login.
+- [x] Create a new ticket.
+- [x] View tickets based on user role.
+- [x] Assign tickets to agents.
+- [x] Update ticket status.
+- [x] Add comments.
+- [x] Close resolved tickets.
 
 ## 👩‍💻 Developed By
 
