@@ -10,6 +10,7 @@ const router = express.Router();
 
 const VALID_STATUSES = ["Open", "In Progress", "Resolved"];
 const VALID_PRIORITIES = ["Low", "Medium", "High"];
+
 const VALID_CATEGORIES = [
   "Technical",
   "Network",
@@ -18,23 +19,31 @@ const VALID_CATEGORIES = [
   "Other"
 ];
 
+// Helper: safely extract ID from populated or unpopulated references
+const idOf = (ref) => String(ref?._id ?? ref ?? "");
+
 // Helper: check whether the logged-in user can access a ticket
 const canAccessTicket = (ticket, user) => {
   if (user.role === "admin") return true;
 
   if (user.role === "student") {
-    return ticket.createdBy.toString() === user._id.toString();
+    return idOf(ticket.createdBy) === String(user._id);
   }
 
   if (user.role === "agent") {
-    return (
-      ticket.assignedTo &&
-      ticket.assignedTo.toString() === user._id.toString()
-    );
+    return idOf(ticket.assignedTo) === String(user._id);
   }
 
   return false;
 };
+
+// Helper: populate all user references in a ticket
+const populateTicket = (query) =>
+  query
+    .populate("createdBy", "name email")
+    .populate("assignedTo", "name email")
+    .populate("comments.author", "name email")
+    .populate("activity.performedBy", "name email");
 
 // --------------------------------------------------
 // CREATE A NEW TICKET
@@ -44,7 +53,14 @@ router.post("/", protect, authorize("student"), async (req, res, next) => {
   try {
     const { title, description, category, priority } = req.body;
 
-    if (!title || !description || !category || !priority) {
+    if (
+      typeof title !== "string" ||
+      typeof description !== "string" ||
+      !title.trim() ||
+      !description.trim() ||
+      !category ||
+      !priority
+    ) {
       return res.status(400).json({
         message: "Please provide all required ticket details."
       });
@@ -73,16 +89,15 @@ router.post("/", protect, authorize("student"), async (req, res, next) => {
       comments: [],
       activity: [
         {
-          action: "Ticket created",
-          user: req.user._id,
-          details: "Ticket was created."
+          message: "Ticket was created.",
+          performedBy: req.user._id
         }
       ]
     });
 
-    const populatedTicket = await Ticket.findById(ticket._id)
-      .populate("createdBy", "name email")
-      .populate("assignedTo", "name email");
+    const populatedTicket = await populateTicket(
+      Ticket.findById(ticket._id)
+    );
 
     res.status(201).json({
       message: "Ticket created successfully.",
@@ -111,9 +126,7 @@ router.get("/", protect, async (req, res, next) => {
       });
     }
 
-    const tickets = await Ticket.find(filter)
-      .populate("createdBy", "name email")
-      .populate("assignedTo", "name email")
+    const tickets = await populateTicket(Ticket.find(filter))
       .sort({ createdAt: -1 });
 
     res.status(200).json({
@@ -166,7 +179,6 @@ router.get("/stats", protect, async (req, res, next) => {
 // --------------------------------------------------
 // GET ALL AGENTS (ADMIN ONLY)
 // GET /api/tickets/agents
-// IMPORTANT: Keep this route ABOVE /:id
 // --------------------------------------------------
 router.get(
   "/agents",
@@ -248,16 +260,15 @@ router.patch(
       ticket.assignedTo = agent._id;
 
       ticket.activity.push({
-        action: "Ticket assigned",
-        user: req.user._id,
-        details: `Ticket assigned to ${agent.name}.`
+        message: `Ticket assigned to ${agent.name}.`,
+        performedBy: req.user._id
       });
 
       await ticket.save();
 
-      const updatedTicket = await Ticket.findById(ticket._id)
-        .populate("createdBy", "name email")
-        .populate("assignedTo", "name email");
+      const updatedTicket = await populateTicket(
+        Ticket.findById(ticket._id)
+      );
 
       res.status(200).json({
         message: "Ticket assigned successfully.",
@@ -281,9 +292,9 @@ router.get("/:id", protect, async (req, res, next) => {
       });
     }
 
-    const ticket = await Ticket.findById(req.params.id)
-      .populate("createdBy", "name email")
-      .populate("assignedTo", "name email");
+    const ticket = await populateTicket(
+      Ticket.findById(req.params.id)
+    );
 
     if (!ticket) {
       return res.status(404).json({
@@ -337,8 +348,7 @@ router.patch(
 
       if (
         req.user.role === "agent" &&
-        (!ticket.assignedTo ||
-          ticket.assignedTo.toString() !== req.user._id.toString())
+        idOf(ticket.assignedTo) !== String(req.user._id)
       ) {
         return res.status(403).json({
           message: "You can only update tickets assigned to you."
@@ -355,16 +365,15 @@ router.patch(
       ticket.status = status;
 
       ticket.activity.push({
-        action: "Status updated",
-        user: req.user._id,
-        details: `Status changed from ${previousStatus} to ${status}.`
+        message: `Status changed from ${previousStatus} to ${status}.`,
+        performedBy: req.user._id
       });
 
       await ticket.save();
 
-      const updatedTicket = await Ticket.findById(ticket._id)
-        .populate("createdBy", "name email")
-        .populate("assignedTo", "name email");
+      const updatedTicket = await populateTicket(
+        Ticket.findById(ticket._id)
+      );
 
       res.status(200).json({
         message: "Ticket status updated successfully.",
@@ -400,7 +409,7 @@ router.patch(
         });
       }
 
-      if (ticket.createdBy.toString() !== req.user._id.toString()) {
+      if (idOf(ticket.createdBy) !== String(req.user._id)) {
         return res.status(403).json({
           message: "You can only close your own tickets."
         });
@@ -415,16 +424,15 @@ router.patch(
       ticket.status = "Closed";
 
       ticket.activity.push({
-        action: "Ticket closed",
-        user: req.user._id,
-        details: "Student confirmed that the issue was resolved."
+        message: "Student confirmed that the issue was resolved.",
+        performedBy: req.user._id
       });
 
       await ticket.save();
 
-      const updatedTicket = await Ticket.findById(ticket._id)
-        .populate("createdBy", "name email")
-        .populate("assignedTo", "name email");
+      const updatedTicket = await populateTicket(
+        Ticket.findById(ticket._id)
+      );
 
       res.status(200).json({
         message: "Ticket closed successfully.",
@@ -450,7 +458,7 @@ router.post("/:id/comments", protect, async (req, res, next) => {
       });
     }
 
-    if (!message || !message.trim()) {
+    if (typeof message !== "string" || !message.trim()) {
       return res.status(400).json({
         message: "Comment cannot be empty."
       });
@@ -477,22 +485,20 @@ router.post("/:id/comments", protect, async (req, res, next) => {
     }
 
     ticket.comments.push({
-      user: req.user._id,
-      message: message.trim(),
-      createdAt: new Date()
+      author: req.user._id,
+      message: message.trim()
     });
 
     ticket.activity.push({
-      action: "Comment added",
-      user: req.user._id,
-      details: "A new comment was added to the ticket."
+      message: "A new comment was added to the ticket.",
+      performedBy: req.user._id
     });
 
     await ticket.save();
 
-    const updatedTicket = await Ticket.findById(ticket._id)
-      .populate("createdBy", "name email")
-      .populate("assignedTo", "name email");
+    const updatedTicket = await populateTicket(
+      Ticket.findById(ticket._id)
+    );
 
     res.status(201).json({
       message: "Comment added successfully.",

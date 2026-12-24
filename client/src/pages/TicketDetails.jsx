@@ -33,13 +33,22 @@ const TicketDetails = () => {
   const [updating, setUpdating] = useState(false);
   const [commenting, setCommenting] = useState(false);
 
+  // Admin agent assignment states
+  const [agents, setAgents] = useState([]);
+  const [assigning, setAssigning] = useState(false);
+
+  const isAdmin = user?.role === "admin";
+
+  // Load ticket details
   const loadTicket = useCallback(async () => {
     try {
       const response = await api.get(`/tickets/${id}`);
       setTicket(response.data.ticket);
       setError("");
     } catch (err) {
-      setError(err.response?.data?.message || "Could not load ticket.");
+      setError(
+        err.response?.data?.message || "Could not load ticket."
+      );
     } finally {
       setLoading(false);
     }
@@ -48,6 +57,24 @@ const TicketDetails = () => {
   useEffect(() => {
     loadTicket();
   }, [loadTicket]);
+
+  // Load agents for admin assignment
+  useEffect(() => {
+    if (!isAdmin) return;
+
+    const loadAgents = async () => {
+      try {
+        const response = await api.get("/tickets/agents");
+        setAgents(response.data.agents || []);
+      } catch (err) {
+        setError(
+          err.response?.data?.message || "Could not load agents."
+        );
+      }
+    };
+
+    loadAgents();
+  }, [isAdmin]);
 
   const currentUserId = (
     user?.id || user?._id || ""
@@ -58,8 +85,6 @@ const TicketDetails = () => {
     ticket?.assignedTo ||
     ""
   ).toString();
-
-  const isAdmin = user?.role === "admin";
 
   const isAssignedAgent =
     user?.role === "agent" &&
@@ -88,6 +113,7 @@ const TicketDetails = () => {
     Math.min(currentStep / (STATUSES.length - 1), 1)
   );
 
+  // Update ticket status
   const updateStatus = async (status) => {
     if (status === ticket.status) return;
 
@@ -100,12 +126,36 @@ const TicketDetails = () => {
       await loadTicket();
       setSuccess(`Ticket status updated to ${status}.`);
     } catch (err) {
-      setError(err.response?.data?.message || "Status update failed.");
+      setError(
+        err.response?.data?.message || "Status update failed."
+      );
     } finally {
       setUpdating(false);
     }
   };
 
+  // Assign or reassign ticket to an agent
+  const assignTicket = async (agentId) => {
+    if (!agentId || assigning) return;
+
+    setAssigning(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      await api.patch(`/tickets/${id}/assign`, { agentId });
+      await loadTicket();
+      setSuccess("Ticket assigned successfully.");
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Assignment failed."
+      );
+    } finally {
+      setAssigning(false);
+    }
+  };
+
+  // Close resolved ticket
   const closeTicket = async () => {
     if (!window.confirm("Are you sure you want to close this ticket?")) {
       return;
@@ -129,6 +179,7 @@ const TicketDetails = () => {
     }
   };
 
+  // Add comment
   const addComment = async (e) => {
     e.preventDefault();
 
@@ -147,7 +198,9 @@ const TicketDetails = () => {
       await loadTicket();
       setSuccess("Comment added successfully.");
     } catch (err) {
-      setError(err.response?.data?.message || "Could not add comment.");
+      setError(
+        err.response?.data?.message || "Could not add comment."
+      );
     } finally {
       setCommenting(false);
     }
@@ -167,7 +220,11 @@ const TicketDetails = () => {
       <main className="ticket-page">
         <div className="ticket-error-card">
           <h2>Ticket not found</h2>
-          <p>{error || "This ticket may have been deleted or is unavailable."}</p>
+          <p>
+            {error ||
+              "This ticket may have been deleted or is unavailable."}
+          </p>
+
           <Link to="/tickets" className="ticket-back-button">
             Back to My Tickets
           </Link>
@@ -180,6 +237,7 @@ const TicketDetails = () => {
     <main className="ticket-page">
       <div className="ticket-page-container">
 
+        {/* Breadcrumb */}
         <div className="ticket-breadcrumb">
           <Link to="/dashboard">Dashboard</Link>
           <span>/</span>
@@ -189,7 +247,10 @@ const TicketDetails = () => {
         </div>
 
         {error && <div className="ticket-alert">{error}</div>}
-        {success && <div className="ticket-success-alert">{success}</div>}
+
+        {success && (
+          <div className="ticket-success-alert">{success}</div>
+        )}
 
         {/* Ticket Header and Progress */}
         <section className="ticket-heading-card">
@@ -209,21 +270,29 @@ const TicketDetails = () => {
             </div>
 
             <div className="ticket-heading-badges">
-              <span className={`ticket-status-badge ${ticket.status.toLowerCase().replaceAll(" ", "-")}`}>
+              <span
+                className={`ticket-status-badge ${ticket.status
+                  .toLowerCase()
+                  .replaceAll(" ", "-")}`}
+              >
                 {ticket.status}
               </span>
 
-              <span className={`ticket-priority-badge ${ticket.priority.toLowerCase()}`}>
+              <span
+                className={`ticket-priority-badge ${ticket.priority.toLowerCase()}`}
+              >
                 {ticket.priority} Priority
               </span>
             </div>
           </div>
 
-          {/* Updated Progress Tracker */}
+          {/* Progress Tracker */}
           <div className="ticket-progress-section">
             <div className="ticket-progress-heading">
               <strong>Ticket Progress</strong>
-              <span>{Math.round(progressPercentage)}% Completed</span>
+              <span>
+                {Math.round(progressPercentage)}% Completed
+              </span>
             </div>
 
             <div
@@ -245,7 +314,9 @@ const TicketDetails = () => {
                       {completed ? "✓" : index + 1}
                     </span>
 
-                    <span className="ticket-step-label">{status}</span>
+                    <span className="ticket-step-label">
+                      {status}
+                    </span>
                   </div>
                 );
               })}
@@ -271,6 +342,7 @@ const TicketDetails = () => {
         <div className="ticket-content-grid">
           <div className="ticket-main-column">
 
+            {/* Issue Description */}
             <section className="ticket-panel">
               <div className="ticket-panel-heading">
                 <div>
@@ -279,7 +351,9 @@ const TicketDetails = () => {
                 </div>
               </div>
 
-              <p className="ticket-description">{ticket.description}</p>
+              <p className="ticket-description">
+                {ticket.description}
+              </p>
 
               <div className="ticket-category-row">
                 <span>Category</span>
@@ -303,15 +377,23 @@ const TicketDetails = () => {
               <div className="ticket-comments">
                 {ticket.comments?.length > 0 ? (
                   ticket.comments.map((comment) => (
-                    <div className="ticket-comment" key={comment._id}>
+                    <div
+                      className="ticket-comment"
+                      key={comment._id}
+                    >
                       <div className="ticket-avatar">
                         {getInitial(comment.author?.name)}
                       </div>
 
                       <div className="ticket-comment-body">
                         <div className="ticket-comment-meta">
-                          <strong>{comment.author?.name || "User"}</strong>
-                          <span>{formatDate(comment.createdAt)}</span>
+                          <strong>
+                            {comment.author?.name || "User"}
+                          </strong>
+
+                          <span>
+                            {formatDate(comment.createdAt)}
+                          </span>
                         </div>
 
                         <p>{comment.message}</p>
@@ -322,14 +404,21 @@ const TicketDetails = () => {
                   <div className="ticket-empty">
                     <span>💬</span>
                     <strong>No messages yet</strong>
-                    <p>Start the conversation by adding a comment.</p>
+                    <p>
+                      Start the conversation by adding a comment.
+                    </p>
                   </div>
                 )}
               </div>
 
               {ticket.status !== "Closed" ? (
-                <form className="ticket-comment-form" onSubmit={addComment}>
-                  <label htmlFor="ticket-comment-input">Add a comment</label>
+                <form
+                  className="ticket-comment-form"
+                  onSubmit={addComment}
+                >
+                  <label htmlFor="ticket-comment-input">
+                    Add a comment
+                  </label>
 
                   <textarea
                     id="ticket-comment-input"
@@ -342,7 +431,9 @@ const TicketDetails = () => {
                   />
 
                   <div className="ticket-comment-footer">
-                    <span>{message.length}/1000 characters</span>
+                    <span>
+                      {message.length}/1000 characters
+                    </span>
 
                     <button
                       type="submit"
@@ -379,6 +470,7 @@ const TicketDetails = () => {
 
                       <div>
                         <strong>{item.message}</strong>
+
                         <p>
                           {item.performedBy?.name || "System"}
                           {" · "}
@@ -388,7 +480,9 @@ const TicketDetails = () => {
                     </div>
                   ))
                 ) : (
-                  <p className="ticket-muted">No activity recorded yet.</p>
+                  <p className="ticket-muted">
+                    No activity recorded yet.
+                  </p>
                 )}
               </div>
             </section>
@@ -396,22 +490,30 @@ const TicketDetails = () => {
 
           {/* Sidebar */}
           <aside className="ticket-side-column">
+
+            {/* Ticket Information */}
             <section className="ticket-panel ticket-info-panel">
               <h2>Ticket Information</h2>
 
               <div className="ticket-info-item">
                 <span>Ticket ID</span>
-                <strong>#{ticket._id.slice(-6).toUpperCase()}</strong>
+                <strong>
+                  #{ticket._id.slice(-6).toUpperCase()}
+                </strong>
               </div>
 
               <div className="ticket-info-item">
                 <span>Created By</span>
-                <strong>{ticket.createdBy?.name || "—"}</strong>
+                <strong>
+                  {ticket.createdBy?.name || "—"}
+                </strong>
               </div>
 
               <div className="ticket-info-item">
                 <span>Assigned To</span>
-                <strong>{ticket.assignedTo?.name || "Not assigned"}</strong>
+                <strong>
+                  {ticket.assignedTo?.name || "Not assigned"}
+                </strong>
               </div>
 
               <div className="ticket-info-item">
@@ -425,10 +527,52 @@ const TicketDetails = () => {
               </div>
             </section>
 
-            {/* Actions */}
+            {/* Ticket Actions */}
             <section className="ticket-panel ticket-action-panel">
               <h2>Ticket Actions</h2>
 
+              {/* Admin Agent Assignment */}
+              {isAdmin && ticket.status !== "Closed" && (
+                <div className="ticket-assign-section">
+                  <label htmlFor="ticket-agent-select">
+                    Assign Support Agent
+                  </label>
+
+                  <select
+                    id="ticket-agent-select"
+                    value={assignedAgentId}
+                    disabled={assigning || agents.length === 0}
+                    onChange={(e) => assignTicket(e.target.value)}
+                  >
+                    <option value="" disabled>
+                      Select an agent
+                    </option>
+
+                    {agents.map((agent) => (
+                      <option
+                        key={agent._id}
+                        value={agent._id}
+                      >
+                        {agent.name} ({agent.email})
+                      </option>
+                    ))}
+                  </select>
+
+                  {agents.length === 0 && (
+                    <p className="ticket-action-hint">
+                      No agents available. Create an agent account first.
+                    </p>
+                  )}
+
+                  {assigning && (
+                    <p className="ticket-action-hint">
+                      Assigning ticket...
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Status Update */}
               {canUpdateStatus && ticket.status !== "Closed" && (
                 <>
                   <label htmlFor="ticket-status-select">
@@ -441,9 +585,13 @@ const TicketDetails = () => {
                     disabled={updating}
                     onChange={(e) => updateStatus(e.target.value)}
                   >
-                    {STATUSES.filter((status) => status !== "Closed").map((status) => (
-                      <option key={status} value={status}>{status}</option>
-                    ))}
+                    {STATUSES
+                      .filter((status) => status !== "Closed")
+                      .map((status) => (
+                        <option key={status} value={status}>
+                          {status}
+                        </option>
+                      ))}
                   </select>
 
                   <p className="ticket-action-hint">
@@ -452,10 +600,12 @@ const TicketDetails = () => {
                 </>
               )}
 
+              {/* Student Close Ticket */}
               {isTicketOwner && ticket.status === "Resolved" && (
                 <div className="ticket-close-action">
                   <p>
-                    Has your issue been fixed? Confirm the solution to close this ticket.
+                    Has your issue been fixed? Confirm the solution
+                    to close this ticket.
                   </p>
 
                   <button
@@ -464,7 +614,9 @@ const TicketDetails = () => {
                     disabled={updating}
                     onClick={closeTicket}
                   >
-                    {updating ? "Closing..." : "Confirm & Close Ticket"}
+                    {updating
+                      ? "Closing..."
+                      : "Confirm & Close Ticket"}
                   </button>
                 </div>
               )}
@@ -476,15 +628,18 @@ const TicketDetails = () => {
                 </div>
               )}
 
-              {!canUpdateStatus && !isTicketOwner && ticket.status !== "Closed" && (
-                <div className="ticket-readonly-message">
-                  <span>ⓘ</span>
-                  <p>
-                    You can view this ticket and participate in the conversation.
-                    Only authorized users can update its status.
-                  </p>
-                </div>
-              )}
+              {!canUpdateStatus &&
+                !isTicketOwner &&
+                ticket.status !== "Closed" && (
+                  <div className="ticket-readonly-message">
+                    <span>ⓘ</span>
+                    <p>
+                      You can view this ticket and participate in
+                      the conversation. Only authorized users can
+                      update its status.
+                    </p>
+                  </div>
+                )}
 
               <Link to="/tickets" className="ticket-back-link">
                 ← Back to My Tickets
