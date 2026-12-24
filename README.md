@@ -215,15 +215,17 @@ For more details, see [CODE0_DEVELOPMENT_LOG.md](./CODE0_DEVELOPMENT_LOG.md).
 
 ## 🧪 Testing Checklist
 
-- [ ] Student registration and login.
-- [ ] Admin login.
-- [ ] Agent login.
-- [ ] Create a new ticket.
-- [ ] View tickets based on user role.
-- [ ] Assign tickets to agents.
-- [ ] Update ticket status.
-- [ ] Add comments.
-- [ ] Close resolved tickets.
+## 🧪 Testing Checklist
+
+- [x] Student registration and login.
+- [x] Admin login.
+- [x] Agent login.
+- [x] Create a new ticket.
+- [x] View tickets based on user role.
+- [x] Assign tickets to agents.
+- [x] Update ticket status.
+- [x] Add comments.
+- [x] Close resolved tickets.
 
 ## 👩‍💻 Developed By
 
