@@ -38,16 +38,16 @@ Students can raise support tickets for technical, network, account, and infrastr
 ## 📸 Application Screenshots
 
 ### 🔐 Login Page
-![CampusHelpdesk Login Page](./outputs/login.png.png)
+![CampusHelpdesk Login Page](./outputs/login.png)
 
 ### 🎓 Student Dashboard
-![Student Dashboard](./outputs/student-dashboard.png.png)
+![Student Dashboard](./outputs/student-dashboard.png)
 
 ### 🛠️ Agent Dashboard
-![Agent Dashboard](./outputs/agent-dashboard.png.png)
+![Agent Dashboard](./outputs/agent-dashboard.png)
 
 ### 👑 Admin Dashboard
-![Admin Dashboard](./outputs/admin-dashboard.png.png)
+![Admin Dashboard](./outputs/admin-dashboard.png)
 
 ## 🔄 Ticket Workflow
 
