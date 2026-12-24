@@ -38,16 +38,16 @@ Students can raise support tickets for technical, network, account, and infrastr
 ## 📸 Application Screenshots
 
 ### 🔐 Login Page
-<img src="outputs/login.png" width="650" alt="CampusHelpdesk Login Page"/>
+![CampusHelpdesk Login Page](./outputs/login.png.png)
 
 ### 🎓 Student Dashboard
-<img src="outputs/student-dashboard.png" width="750" alt="Student Dashboard"/>
+![Student Dashboard](./outputs/student-dashboard.png.png)
 
 ### 🛠️ Agent Dashboard
-<img src="outputs/agent-dashboard.png" width="750" alt="Agent Dashboard"/>
+![Agent Dashboard](./outputs/agent-dashboard.png.png)
 
 ### 👑 Admin Dashboard
-<img src="outputs/admin-dashboard.png" width="750" alt="Admin Dashboard"/>
+![Admin Dashboard](./outputs/admin-dashboard.png.png)
 
 ## 🔄 Ticket Workflow
 
@@ -106,6 +106,7 @@ CampusHelpdesk/
 │   ├── create-ticket.png.png
 │   └── myticket-dashboard.png.png
 │
+├── CODE0_DEVELOPMENT_LOG.md
 ├── README.md
 └── .gitignore
 ```
@@ -165,6 +166,52 @@ http://localhost:5173
 - Protected frontend routes.
 - Backend request validation and error handling.
 - Environment variables for sensitive configuration.
+
+## 👤 Agent Account Setup for Reviewers
+
+CampusHelpdesk supports three user roles:
+
+- Student
+- Agent
+- Admin
+
+Public registration creates student accounts. To test the agent workflow:
+
+1. Start the application and register a new account through the registration page.
+2. Open your MongoDB Atlas dashboard.
+3. Navigate to your CampusHelpdesk database and open the `Users` collection.
+4. Find the newly registered account using its email address.
+5. Edit its `role` field from `student` to `agent`.
+6. Save the document.
+7. Log out and log in again using that account.
+
+The account can now be used to test the agent dashboard, assigned tickets, comments, and ticket status updates.
+
+**Note:** Agent creation through the application interface is not currently implemented. This database setup is a workaround for reviewer testing.
+
+## 🤖 AI-Assisted Development – Code0
+
+Code0 was used during the development of CampusHelpdesk to support code understanding, debugging, and code review.
+
+### Development Activities
+
+1. **Project Architecture Analysis**
+   - Used Code0 to understand the MERN architecture, frontend, backend, MongoDB models, API routes, and authentication flow.
+   - Reviewed the project structure and existing implementation.
+
+2. **Backend Code Review**
+   - Used Code0 to review ticket routes, database schemas, authentication middleware, and error handling.
+   - Identified schema mismatches involving comments and ticket activity records.
+
+3. **Frontend–Backend Integration Review**
+   - Used Code0 to analyze communication between React components and Express APIs.
+   - Reviewed ticket access permissions, agent assignment, comments, and status updates.
+
+4. **Debugging and Workflow Verification**
+   - Used Code0 assistance to investigate identified issues.
+   - Tested the relevant student, admin, and agent workflows after implementing fixes.
+
+For more details, see [CODE0_DEVELOPMENT_LOG.md](./CODE0_DEVELOPMENT_LOG.md).
 
 ## 🧪 Testing Checklist
 
