@@ -157,4 +157,35 @@ Open the local URL shown by Vite, usually:
 http://localhost:5173
 ```
 
-## 🔑
+## 🔑 Authentication & Security
+
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- Role-based access control.
+- Protected frontend routes.
+- Backend request validation and error handling.
+- Environment variables for sensitive configuration.
+
+## 🧪 Testing Checklist
+
+- [ ] Student registration and login.
+- [ ] Admin login.
+- [ ] Agent login.
+- [ ] Create a new ticket.
+- [ ] View tickets based on user role.
+- [ ] Assign tickets to agents.
+- [ ] Update ticket status.
+- [ ] Add comments.
+- [ ] Close resolved tickets.
+
+## 👩‍💻 Developed By
+
+**Aayushi Nayak**  
+B.Tech – Computer Science and Engineering  
+NIST University
+
+---
+
+<p align="center">
+  ⭐ If you find this project useful, consider giving it a star!
+</p>
