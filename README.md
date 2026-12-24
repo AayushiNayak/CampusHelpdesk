@@ -4,109 +4,91 @@
   <img src="https://img.shields.io/badge/React-Frontend-blue?logo=react" />
   <img src="https://img.shields.io/badge/Node.js-Backend-green?logo=node.js" />
   <img src="https://img.shields.io/badge/Express.js-Framework-black?logo=express" />
-  <img src="https://img.shields.io/badge/MongoDB-Database-green?logo=mongodb" />
-  <img src="https://img.shields.io/badge/JavaScript-ES6-yellow?logo=javascript" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-darkgreen?logo=mongodb" />
+  <img src="https://img.shields.io/badge/Status-Completed-success" />
 </p>
-
-<p align="center">
-  A MERN Stack-based college helpdesk application that simplifies campus issue reporting, ticket tracking, and support management.
-</p>
-
----
 
 ## 📌 About the Project
 
-**CampusHelpdesk** is a web-based ticket management system designed to help students report campus-related issues and track their resolution.
+**CampusHelpdesk** is a MERN stack-based college helpdesk ticket management system designed to simplify communication between students and the college support team.
 
-Students can raise support tickets, support agents can manage and resolve assigned issues, and administrators can oversee tickets and assign them to agents.
-
-The application provides role-based access, secure authentication, ticket status tracking, and a centralized dashboard.
+Students can raise support tickets for technical, network, account, and infrastructure-related problems. Support agents can manage and resolve tickets, while administrators can monitor all tickets and assign them to agents.
 
 ## ✨ Key Features
 
 ### 🎓 Student
-- Register and log in securely.
-- Create new support tickets.
-- Select ticket category and priority.
+- Register and securely log in.
+- Create support tickets.
 - View and track submitted tickets.
 - Add comments to tickets.
-- Close tickets after resolution.
+- Close resolved tickets.
 
 ### 🛠️ Support Agent
 - View assigned tickets.
-- Access ticket details.
-- Add comments and updates.
 - Update ticket status.
+- Add comments and communicate with students.
 - Track ticket progress.
 
-### 👑 Administrator
+### 👑 Admin
 - View all submitted tickets.
 - Monitor ticket statistics.
-- View available support agents.
-- Assign tickets to agents.
-- Manage ticket workflows.
+- Assign tickets to support agents.
+- View and manage agent information.
 
-## 🔄 Ticket Status Workflow
+## 📸 Application Screenshots & Outputs
+
+### 🔐 Login Page
+<img src="outputs/login.png.png" width="350" alt="Login Page"/>
+
+### 📝 Registration Page
+<img src="outputs/registration.png.png" width="350" alt="Registration Page"/>
+
+### 👑 Admin Dashboard
+<img src="outputs/admin-dashboard.png.png" width="350" alt="Admin Dashboard"/>
+
+### 🎓 Student Dashboard
+<img src="outputs/student-dashboard.png.png" width="350" alt="Student Dashboard"/>
+
+### 🛠️ Agent Dashboard
+<img src="outputs/agent-dashboard.png.png" width="350" alt="Agent Dashboard"/>
+
+### ➕ Create New Ticket
+<img src="outputs/create-ticket.png.png" width="350" alt="Create Ticket"/>
+
+### 🎫 My Tickets
+<img src="outputs/myticket-dashboard.png.png" width="350" alt="My Tickets"/>
+
+## 🔄 Ticket Workflow
 
 ```text
 Open → In Progress → Resolved → Closed
 ```
 
-- **Open:** A new issue has been submitted.
-- **In Progress:** An agent is working on the issue.
-- **Resolved:** The issue has been addressed.
-- **Closed:** The ticket has been closed by the student.
+1. Student creates a ticket.
+2. Admin assigns the ticket to an agent.
+3. Agent works on the issue and updates its status.
+4. Student can close the ticket after it is resolved.
 
----
-
-## 📸 Application Screenshots & Outputs
-
-### 🔐 Login Page
-![Login Page](outputs/login.png.png)
-
-### 📝 Registration Page
-![Registration Page](outputs/registration.png.png)
-
-### 👑 Admin Dashboard
-![Admin Dashboard](outputs/admin-dashboard.png.png)
-
-### 🎓 Student Dashboard
-![Student Dashboard](outputs/student-dashboard.png.png)
-
-### 🛠️ Agent Dashboard
-![Agent Dashboard](outputs/agent-dashboard.png.png)
-
-### ➕ Create New Ticket
-![Create Ticket](outputs/create-ticket.png.png)
-
-### 🎫 My Tickets
-![My Tickets](outputs/myticket-dashboard.png.png)
-
----
-
-## 💻 Technology Stack
+## 💻 Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| React.js | Frontend development |
+| React.js | Frontend |
 | Node.js | Backend runtime |
-| Express.js | REST API development |
+| Express.js | REST API |
 | MongoDB | Database |
 | Mongoose | Database modeling |
-| JavaScript | Application logic |
-| Axios | API communication |
-| React Router | Frontend navigation |
 | JWT | Authentication |
 | bcryptjs | Password hashing |
-| CSS | UI styling |
+| Axios | API communication |
+| CSS | User interface |
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```text
 CampusHelpdesk/
 │
 ├── client/
-│   ├── public/
 │   └── src/
 │       ├── components/
 │       ├── context/
@@ -116,24 +98,22 @@ CampusHelpdesk/
 │       └── main.jsx
 │
 ├── server/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── scripts/
-│   │   └── server.js
-│   ├── .env.example
-│   └── package.json
+│   └── src/
+│       ├── config/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       ├── scripts/
+│       └── server.js
 │
 ├── outputs/
+│   ├── login.png.png
+│   ├── registration.png.png
 │   ├── admin-dashboard.png.png
+│   ├── student-dashboard.png.png
 │   ├── agent-dashboard.png.png
 │   ├── create-ticket.png.png
-│   ├── login.png.png
-│   ├── myticket-dashboard.png.png
-│   ├── registration.png.png
-│   └── student-dashboard.png.png
+│   └── myticket-dashboard.png.png
 │
 ├── README.md
 └── .gitignore
@@ -180,59 +160,43 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
+Open the local URL shown by Vite, usually:
 
 ```text
 http://localhost:5173
 ```
 
-## 🔐 Security & Validation
+## 🔑 Authentication & Security
 
 - JWT-based authentication.
 - Password hashing using bcryptjs.
-- Role-based authorization.
+- Role-based access control.
 - Protected frontend routes.
-- Backend request validation.
-- Centralized error handling.
+- Backend request validation and error handling.
 - Environment variables for sensitive configuration.
 
 ## 🧪 Testing Checklist
 
 - [ ] Student registration and login.
-- [ ] Student ticket creation.
-- [ ] Student ticket listing.
-- [ ] Admin ticket overview.
-- [ ] Admin agent assignment.
-- [ ] Agent ticket status updates.
-- [ ] Ticket comments.
-- [ ] Student ticket closure.
-- [ ] Protected route access.
+- [ ] Admin login.
+- [ ] Agent login.
+- [ ] Create a new ticket.
+- [ ] View tickets based on user role.
+- [ ] Assign tickets to agents.
+- [ ] Update ticket status.
+- [ ] Add comments.
+- [ ] Close resolved tickets.
 
-## 🚀 Future Enhancements
 
-- Real-time notifications.
-- Email notifications for ticket updates.
-- Ticket search and filtering.
-- File attachments for reported issues.
-- Advanced analytics and reporting.
+## 👩‍💻 Developed By
 
-## 👩‍💻 Developer
-
-**Aayushi Nayak**
-
+**Aayushi Nayak**  
 B.Tech – Computer Science and Engineering  
 NIST University
 
-GitHub: [AayushiNayak](https://github.com/AayushiNayak)
-
-Project Repository: [CampusHelpdesk](https://github.com/AayushiNayak/CampusHelpdesk)
 
 ---
 
 <p align="center">
   ⭐ If you find this project useful, consider giving it a star!
-</p>
-
-<p align="center">
-  **Built with ❤️ using the MERN Stack**
 </p>
