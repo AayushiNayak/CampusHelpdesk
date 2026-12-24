@@ -33,30 +33,21 @@ Students can raise support tickets for technical, network, account, and infrastr
 - View all submitted tickets.
 - Monitor ticket statistics.
 - Assign tickets to support agents.
-- View and manage agent information.
+- View agent information.
 
-## 📸 Application Screenshots & Outputs
+## 📸 Application Screenshots
 
 ### 🔐 Login Page
-<img src="outputs/login.png.png" width="350" alt="Login Page"/>
-
-### 📝 Registration Page
-<img src="outputs/registration.png.png" width="350" alt="Registration Page"/>
-
-### 👑 Admin Dashboard
-<img src="outputs/admin-dashboard.png.png" width="350" alt="Admin Dashboard"/>
+<img src="outputs/login.png.png" width="650" alt="CampusHelpdesk Login Page"/>
 
 ### 🎓 Student Dashboard
-<img src="outputs/student-dashboard.png.png" width="350" alt="Student Dashboard"/>
+<img src="outputs/student-dashboard.png.png" width="750" alt="Student Dashboard"/>
 
 ### 🛠️ Agent Dashboard
-<img src="outputs/agent-dashboard.png.png" width="350" alt="Agent Dashboard"/>
+<img src="outputs/agent-dashboard.png.png" width="750" alt="Agent Dashboard"/>
 
-### ➕ Create New Ticket
-<img src="outputs/create-ticket.png.png" width="350" alt="Create Ticket"/>
-
-### 🎫 My Tickets
-<img src="outputs/myticket-dashboard.png.png" width="350" alt="My Tickets"/>
+### 👑 Admin Dashboard
+<img src="outputs/admin-dashboard.png.png" width="750" alt="Admin Dashboard"/>
 
 ## 🔄 Ticket Workflow
 
@@ -166,37 +157,4 @@ Open the local URL shown by Vite, usually:
 http://localhost:5173
 ```
 
-## 🔑 Authentication & Security
-
-- JWT-based authentication.
-- Password hashing using bcryptjs.
-- Role-based access control.
-- Protected frontend routes.
-- Backend request validation and error handling.
-- Environment variables for sensitive configuration.
-
-## 🧪 Testing Checklist
-
-- [ ] Student registration and login.
-- [ ] Admin login.
-- [ ] Agent login.
-- [ ] Create a new ticket.
-- [ ] View tickets based on user role.
-- [ ] Assign tickets to agents.
-- [ ] Update ticket status.
-- [ ] Add comments.
-- [ ] Close resolved tickets.
-
-
-## 👩‍💻 Developed By
-
-**Aayushi Nayak**  
-B.Tech – Computer Science and Engineering  
-NIST University
-
-
----
-
-<p align="center">
-  ⭐ If you find this project useful, consider giving it a star!
-</p>
+## 🔑
